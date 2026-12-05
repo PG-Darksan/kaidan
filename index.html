@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>百鬼夜話 — 日本怪談アーカイブ｜古典怪談・都市伝説・実話怪談・歴史と百物語</title>
+    <meta
+      name="description"
+      content="日本の古典怪談（四谷怪談・皿屋敷・牡丹灯籠・耳なし芳一）から現代都市伝説（口裂け女・きさらぎ駅・八尺様）・実話系怪談・怪談の歴史年表・怪異モチーフ辞典・百物語体験・怪談検定までを網羅した総合怪談アーカイブサイト。"
+    />
+    <link rel="canonical" href="https://pg-darksan.github.io/kaidan/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="百鬼夜話 — 日本怪談アーカイブ" />
+    <meta
+      property="og:description"
+      content="厳選24話の怪談アーカイブ（縦書き閲覧対応）・百物語ろうそく体験・怪談史年表・怪異モチーフ辞典・怪談検定をまとめた日本怪談サイト。"
+    />
+    <meta property="og:url" content="https://pg-darksan.github.io/kaidan/" />
+    <meta property="og:image" content="https://pg-darksan.github.io/kaidan/assets/hero-andon.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <script>
+      (function () {
+        try {
+          if (window.localStorage.getItem("kaidan.theme.v1") === "washi") {
+            document.documentElement.setAttribute("data-theme", "washi");
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">本文へスキップ</a>
+
+    <div class="app-shell">
+      <!-- ==================== Header ==================== -->
+      <header class="site-header">
+        <div class="container header-inner">
+          <a href="#top" class="brand" id="brand-home-link" aria-label="百鬼夜話 トップへ">
+            <span class="brand-seal" aria-hidden="true">怪</span>
+            <span class="brand-titles">
+              <span class="brand-title">百鬼夜話</span>
+              <span class="brand-sub">Japanese Kaidan Archive</span>
+            </span>
+          </a>
+
+          <nav class="site-nav" aria-label="主要セクション">
+            <a href="#archive">怪談集</a>
+            <a href="#ritual">百物語の儀</a>
+            <a href="#history">怪談の歴史</a>
+            <a href="#glossary">怪異辞典</a>
+            <a href="#quiz">怪談検定</a>
+          </nav>
+
+          <div class="header-actions">
+            <div class="progress-pill hide-sm" title="読了した怪談の数">
+              <span>読了</span>
+              <strong id="read-progress-text">0 / 24</strong>
+            </div>
+
+            <a
+              href="https://hisator-notebook.com/"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+              class="ad-header-link"
+              id="header-hisator-ad"
+              data-ad-slot="hisator"
+              aria-label="PR：HisatorNotebook 公式サイトを開く"
+              title="PR：HisatorNotebook 公式サイト（hisator-notebook.com）"
+            >
+              <img
+                class="ad-header-logo"
+                src="./assets/hisator-logo.webp"
+                width="22"
+                height="22"
+                alt=""
+                decoding="async"
+              />
+              <span class="hide-sm">HisatorNotebook</span>
+              <span class="ad-header-tag">PR</span>
+            </a>
+
+            <button
+              type="button"
+              class="btn btn-sm btn-ghost"
+              id="theme-toggle-btn"
+              aria-label="和紙（ライト）モードへ切替"
+            >
+              <span id="theme-toggle-label">和紙へ</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content">
+        <!-- ==================== Hero ==================== -->
+        <section class="hero" id="top" aria-label="サイト概要と来客数カウンター">
+          <div class="container hero-grid">
+            <div class="hero-copy">
+              <p class="hero-kicker">日本怪談総合アーカイブ・全二十四話</p>
+              <h1 class="hero-title">闇に耳を澄ませば、<br />千年の怪談が息づく。</h1>
+              <p class="hero-lead">
+                平安の怨霊譚から江戸の百物語・三大怪談、小泉八雲の幻想文学、そして昭和の都市伝説や現代の実話怪談・ネットロアまで。日本の「怖さ」と「語りの美学」を一望できる怪談書庫です。すべての収録話は縦書き閲覧にも対応しています。
+              </p>
+
+              <div class="hero-cta-row">
+                <a href="#archive" class="btn btn-primary" id="hero-browse-btn">怪談アーカイブを開く</a>
+                <button type="button" class="btn" id="hero-random-btn" data-random-story>
+                  今宵の一話を引く
+                </button>
+                <a href="#ritual" class="btn btn-ghost" id="hero-ritual-btn">百物語の蝋燭を消す</a>
+              </div>
+
+              <!-- 来客数カウンター（累計・本日・オンライン共有集計） -->
+              <div class="visitor-bar" id="hero-visitor-bar" role="region" aria-label="来客数カウンター">
+                <div class="visitor-metric">
+                  <span class="visitor-label">累計来訪者カウンター</span>
+                  <div class="odometer" id="visitor-odometer" aria-live="polite">
+                    <span class="odometer-digit">0</span>
+                    <span class="odometer-digit">0</span>
+                    <span class="odometer-digit">0</span>
+                    <span class="odometer-digit">0</span>
+                    <span class="odometer-digit">0</span>
+                    <span class="odometer-digit">0</span>
+                    <span class="odometer-unit">名</span>
+                  </div>
+                </div>
+
+                <div class="visitor-metric">
+                  <span class="visitor-label">本日の来訪者</span>
+                  <span class="visitor-sub-value" id="visitor-today-value">— 名</span>
+                </div>
+
+                <div class="visitor-status-meta">
+                  <span class="visitor-status-badge" id="visitor-status-badge">集計中…</span>
+                  <span>今宵も書庫へようこそ</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-visual">
+              <figure class="art-frame" style="margin:0;">
+                <img
+                  src="./assets/hero-andon.webp"
+                  width="1376"
+                  height="768"
+                  alt="雨夜の縁側と畳の間を淡く照らす江戸期の行灯、霧深い杉林に浮かぶ人魂を描いた墨絵風イラスト"
+                  decoding="async"
+                />
+                <figcaption class="art-caption">
+                  <div>
+                    <p class="art-caption-title">雨夜の行灯 — 怪談書庫「百鬼夜話」</p>
+                    <p class="art-caption-sub">古典怪談10話・都市伝説8話・実話系4話・世界比較2話</p>
+                  </div>
+                  <span class="art-stamp" aria-hidden="true">百鬼夜話</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== Kaidan Anthology Archive ==================== -->
+        <section class="section" id="archive" aria-labelledby="archive-heading">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <p class="section-eyebrow">第一部・怪談書庫</p>
+                <h2 class="section-title" id="archive-heading">厳選怪談アーカイブ（全24話）</h2>
+                <p class="section-desc">
+                  各話をクリックすると物語全文・民俗解説・怪談の構造分析が開きます。リーダー内では「縦書き／横書き」切替やしおり保存が可能です。
+                </p>
+              </div>
+              <button type="button" class="btn btn-sm" id="archive-random-btn" data-random-story>
+                未読からランダムに1話
+              </button>
+            </div>
+
+            <div class="archive-controls">
+              <div class="controls-top">
+                <div class="search-wrap">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                  <label class="sr-only" for="story-search">怪談をキーワード検索</label>
+                  <input
+                    type="search"
+                    id="story-search"
+                    class="search-input"
+                    placeholder="作品名・モチーフ・地名で検索（例：井戸、八尺様、小泉八雲、踏切）"
+                    autocomplete="off"
+                  />
+                  <button
+                    type="button"
+                    id="search-clear-btn"
+                    class="search-clear"
+                    aria-label="検索語をクリア"
+                    hidden
+                  >
+                    ×
+                  </button>
+                </div>
+
+                <label class="sr-only" for="scare-filter">恐怖度で絞り込み</label>
+                <select id="scare-filter" class="select-control">
+                  <option value="0">恐怖度：すべて</option>
+                  <option value="3">恐怖度 ★★★ 以上</option>
+                  <option value="4">恐怖度 ★★★★ 以上</option>
+                  <option value="5">恐怖度 ★★★★★ のみ</option>
+                </select>
+
+                <label class="sr-only" for="sort-select">並び替え</label>
+                <select id="sort-select" class="select-control">
+                  <option value="default">並び：収録順</option>
+                  <option value="scare-desc">並び：恐怖度が高い順</option>
+                  <option value="scare-asc">並び：恐怖度が穏やかな順</option>
+                </select>
+              </div>
+
+              <div class="filter-tabs" id="category-tabs" role="group" aria-label="系統フィルター"></div>
+            </div>
+
+            <div class="results-bar">
+              <span id="results-summary" aria-live="polite">24 話を表示中（全 24 話収録）</span>
+              <div class="quick-toggles">
+                <button type="button" class="filter-tab" id="toggle-bookmarks-btn" aria-pressed="false">
+                  しおりのみ
+                </button>
+                <button type="button" class="filter-tab" id="toggle-unread-btn" aria-pressed="false">
+                  未読のみ
+                </button>
+              </div>
+            </div>
+
+            <div class="stories-grid" id="stories-grid"></div>
+          </div>
+        </section>
+
+        <!-- ==================== HisatorNotebook Editorial PR Banner ==================== -->
+        <section
+          class="promo-section"
+          id="mid-hisator-ad"
+          data-ad-slot="hisator"
+          aria-label="PR：HisatorNotebook のご案内"
+        >
+          <div class="container">
+            <aside class="promo-card">
+              <img
+                class="promo-logo"
+                src="./assets/hisator-logo.webp"
+                width="64"
+                height="64"
+                alt="HisatorNotebook アプリアイコン"
+                loading="lazy"
+                decoding="async"
+              />
+              <div>
+                <div class="promo-eyebrow">
+                  <span class="promo-pill">広告 · PR</span>
+                  <span>Windows / Android 対応 オールインワン AI ワークスペース</span>
+                </div>
+                <h2 class="promo-title">怪談の考察・創作プロット・資料整理を、HisatorNotebook でひとつに</h2>
+                <p class="promo-desc">
+                  <strong>HisatorNotebook</strong> は、マインドマップ・自由ノート・PDF 直接書き込み・動画メモ・3大AI連携（ChatGPT / Gemini / Claude）をひとつの画面に統合したノートアプリ。怪談の相関図づくりや民俗資料のまとめ、日々の学習・仕事メモまで直感操作で整理できます。
+                </p>
+                <ul class="promo-chips">
+                  <li>マインドマップ＆全体図</li>
+                  <li>ノート・PDF・Office 編集</li>
+                  <li>4画面分割ワークスペース</li>
+                  <li>Windows / Android（無料プランあり）</li>
+                </ul>
+              </div>
+              <div class="promo-actions">
+                <a
+                  href="https://hisator-notebook.com/"
+                  target="_blank"
+                  rel="sponsored noopener noreferrer"
+                  class="btn btn-candle"
+                  id="mid-hisator-cta"
+                >
+                  公式サイトを見る ↗
+                </a>
+                <span class="promo-domain">hisator-notebook.com</span>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ==================== Interactive Hyakumonogatari Ritual ==================== -->
+        <section class="section section-alt" id="ritual" aria-labelledby="ritual-heading">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <p class="section-eyebrow">第二部・体験の座</p>
+                <h2 class="section-title" id="ritual-heading">百物語の儀 — 和蝋燭を吹き消す</h2>
+                <p class="section-desc">
+                  江戸時代に流行した怪談会「百物語」を十本の和蝋燭で再現しました。一本ずつ火を消すごとに座敷が暗転し、怪談にまつわる古人の作法と囁きが浮かび上がります。
+                </p>
+              </div>
+            </div>
+
+            <div class="ritual-grid">
+              <div class="ritual-stage" id="ritual-stage">
+                <div>
+                  <div class="ritual-top">
+                    <span class="ritual-counter-text" id="ritual-counter-text">残りの灯火：10 / 10 本</span>
+                    <span class="ritual-global-tally" id="ritual-global-candles">累計消灯: — 本</span>
+                  </div>
+
+                  <div class="candle-row" id="candle-row" role="group" aria-label="百物語の和蝋燭 10本"></div>
+                </div>
+
+                <div>
+                  <div class="ritual-whisper" aria-live="polite">
+                    <p class="ritual-whisper-head" id="ritual-whisper-head"></p>
+                    <p class="ritual-whisper-body" id="ritual-whisper-body"></p>
+                  </div>
+
+                  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;position:relative;z-index:1;">
+                    <button type="button" class="btn btn-primary btn-sm" id="ritual-blow-next-btn">
+                      次の一本を吹き消す
+                    </button>
+                    <button type="button" class="btn btn-ghost btn-sm" id="ritual-relight-btn">
+                      すべての蝋燭を再び灯す
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <aside class="ritual-info-card">
+                <img
+                  src="./assets/hyakumonogatari.webp"
+                  width="1376"
+                  height="768"
+                  alt="江戸時代の畳の広間に和蝋燭が幾列にも並び、ほのかな煙が立ち昇る百物語怪談会のイラスト"
+                  decoding="async"
+                />
+                <div class="ritual-info-body">
+                  <h3>本来の「百物語怪談会」の作法</h3>
+                  <p>
+                    百物語は江戸初期の武士の肝試しから始まり、やがて町人文化へと広がった集団怪談会です。夏の蒸し暑い夜に涼をとり、目に見えない畏れを言葉で飼い慣らす知恵でもありました。
+                  </p>
+                  <ul class="ritual-rules">
+                    <li><strong>一、青紙の行灯：</strong>別室に青い紙を貼った行灯と百本の灯芯（または蝋燭）、そして鏡を置く。</li>
+                    <li><strong>二、一話一灯：</strong>一話を語り終えるごとに、語り手がひとりで別室へ行き、灯りを一つ消して鏡を覗いて戻る。</li>
+                    <li><strong>三、九十九の止め：</strong>百本目を消して完全な闇になると本物の怪異が現れると恐れられ、九十九話で終える作法もあった。</li>
+                  </ul>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== History Timeline ==================== -->
+        <section class="section" id="history" aria-labelledby="history-heading">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <p class="section-eyebrow">第三部・怪談の系譜</p>
+                <h2 class="section-title" id="history-heading">日本怪談の歴史年表（奈良〜令和）</h2>
+                <p class="section-desc">
+                  日本の怪談は「鎮魂の仏教説話」から始まり、出版・歌舞伎・落語・民俗学・学校伝承・ネット掲示板を経て、令和の配信文化へと姿を変えながら生き続けています。
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-layout">
+              <div class="timeline-nav" id="timeline-nav" role="tablist" aria-label="時代選択"></div>
+              <article class="timeline-detail" id="timeline-detail" role="tabpanel" aria-live="polite"></article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== Motif & Supernatural Glossary ==================== -->
+        <section class="section section-alt" id="glossary" aria-labelledby="glossary-heading">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <p class="section-eyebrow">第四部・怪異の構造を知る</p>
+                <h2 class="section-title" id="glossary-heading">怪異・モチーフ辞典</h2>
+                <p class="section-desc">
+                  「なぜ幽霊には足がないのか」「妖怪と幽霊の違いは何か」「なぜ橋や丑三つ時なのか」——怪談の奥深さを読み解く12のキーワードを整理しました。
+                </p>
+              </div>
+              <div class="search-wrap" style="flex:0 1 280px;">
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <label class="sr-only" for="glossary-search">辞典を検索</label>
+                <input
+                  type="search"
+                  id="glossary-search"
+                  class="search-input"
+                  placeholder="用語を検索（例：丑三つ時、禁忌）"
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+
+            <div class="glossary-banner">
+              <img
+                src="./assets/yokai-scroll.webp"
+                width="1376"
+                height="768"
+                alt="黄昏時の霧深い山道と古びた朱塗りの鳥居、石灯籠と杉木立の奥に浮かぶ鬼火を描いた絵巻風イラスト"
+                decoding="async"
+              />
+              <div class="glossary-banner-copy">
+                <h3>「境界」と「禁忌」が怪談を生む</h3>
+                <p>
+                  日本の怪談は、ただ驚かせるだけの物語ではありません。昼と夜が交わる<strong>逢魔が時</strong>、里と山を隔てる<strong>鳥居や峠</strong>、此岸と彼岸をつなぐ<strong>橋や井戸</strong>――人が日常の境界を越えたとき、あるいは古い約束（禁忌）を破ったときに怪異は姿を現します。
+                </p>
+                <p>
+                  古典の幽霊譚も、現代の無人駅やエレベーター怪談も、その根底には千年変わらない「境界への畏れ」が流れています。
+                </p>
+              </div>
+            </div>
+
+            <div class="glossary-grid" id="glossary-grid"></div>
+          </div>
+        </section>
+
+        <!-- ==================== Kaidan Knowledge Quiz ==================== -->
+        <section class="section" id="quiz" aria-labelledby="quiz-heading">
+          <div class="container">
+            <div class="section-head" style="justify-content:center;text-align:center;">
+              <div>
+                <p class="section-eyebrow">第五部・腕試し</p>
+                <h2 class="section-title" id="quiz-heading">日本怪談検定（全10問）</h2>
+                <p class="section-desc" style="margin-left:auto;margin-right:auto;">
+                  三大怪談・民俗学・現代都市伝説・語り芸の知識を問う4択クイズです。全問回答すると「見習い聞き手」から「百物語の宗匠」までの称号が授与されます。
+                </p>
+              </div>
+            </div>
+
+            <div class="quiz-shell" id="quiz-shell"></div>
+          </div>
+        </section>
+
+        <!-- ==================== Compact Bottom Sponsor Strip ==================== -->
+        <section
+          class="promo-section"
+          id="bottom-hisator-ad"
+          data-ad-slot="hisator"
+          aria-label="PR：HisatorNotebook リンク"
+        >
+          <div class="container">
+            <aside class="promo-strip">
+              <div class="promo-strip-left">
+                <img
+                  class="promo-strip-logo"
+                  src="./assets/hisator-logo.webp"
+                  width="42"
+                  height="42"
+                  alt="HisatorNotebook ロゴ"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div>
+                  <p class="promo-strip-title">
+                    <span class="promo-pill" style="margin-right:6px;">PR</span>
+                    HisatorNotebook — マップもノートも動画も 1 つに
+                  </p>
+                  <p class="promo-strip-sub">
+                    Windows / Android 対応。AI連携・PDF書き込み・4画面分割を備えた無料から使える次世代ノートアプリ。
+                  </p>
+                </div>
+              </div>
+              <a
+                href="https://hisator-notebook.com/"
+                target="_blank"
+                rel="sponsored noopener noreferrer"
+                class="btn btn-candle btn-sm"
+                id="bottom-hisator-cta"
+              >
+                hisator-notebook.com へ ↗
+              </a>
+            </aside>
+          </div>
+        </section>
+      </main>
+
+      <!-- ==================== Footer ==================== -->
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-grid">
+            <div>
+              <a href="#top" class="brand" aria-label="百鬼夜話 トップへ戻る">
+                <span class="brand-seal" aria-hidden="true">怪</span>
+                <span class="brand-titles">
+                  <span class="brand-title">百鬼夜話 — 日本怪談アーカイブ</span>
+                  <span class="brand-sub">Japanese Kaidan Archive</span>
+                </span>
+              </a>
+              <p class="footer-brand-desc">
+                日本の古典怪談・民俗伝承・現代都市伝説・実話系怪談を文化史と物語構造の観点から整理した静的Webアーカイブです。収録内容は公開伝承および古典文学・民俗学的資料をもとに独自に再構成しています。
+              </p>
+            </div>
+
+            <div class="footer-counter-box" aria-label="フッター来客数カウンター">
+              <span class="visitor-label">来客数カウンター（書庫参拝録）</span>
+              <div style="font-family:var(--font-mono);font-size:0.9rem;color:var(--ink-strong);">
+                累計 <strong id="footer-visitor-total">—</strong> 名 ／ 本日
+                <strong id="footer-visitor-today">—</strong> 名
+              </div>
+              <span style="font-size:0.74rem;color:var(--ink-muted);">
+                セッション単位で重複を抑えて記録しています
+              </span>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <span>&copy; 2026 百鬼夜話（PG-Darksan）. Published on GitHub Pages.</span>
+            <div class="footer-links">
+              <a
+                href="https://hisator-notebook.com/"
+                target="_blank"
+                rel="sponsored noopener noreferrer"
+                id="footer-hisator-link"
+              >
+                HisatorNotebook（広告）
+              </a>
+              <button type="button" class="footer-link-btn" id="footer-adfree-btn">
+                広告非表示（HisatorNotebook UID）
+              </button>
+              <a href="https://pg-darksan.github.io/" target="_blank" rel="noopener noreferrer">
+                Darksan 作品一覧
+              </a>
+              <a href="https://github.com/PG-Darksan/kaidan" target="_blank" rel="noopener noreferrer">
+                GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ==================== Story Reader Modal ==================== -->
+    <div
+      class="modal-overlay"
+      id="reader-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="reader-modal-title"
+      hidden
+    >
+      <article class="reader-panel">
+        <div class="reader-header">
+          <div class="reader-toolbar">
+            <button type="button" class="btn btn-sm" id="reader-vertical-btn">縦書きで読む</button>
+            <label class="sr-only" for="reader-fontsize-select">文字サイズ</label>
+            <select id="reader-fontsize-select" class="select-control" style="padding:5px 9px;font-size:0.8rem;">
+              <option value="sm">文字：小</option>
+              <option value="md" selected>文字：中</option>
+              <option value="lg">文字：大</option>
+            </select>
+            <button type="button" class="btn btn-sm btn-ghost" id="reader-bookmark-btn">しおりに挟む</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="reader-read-btn">読了済み ✓</button>
+            <button type="button" class="btn btn-sm btn-ghost hide-sm" id="reader-copy-btn">URLコピー</button>
+          </div>
+          <button
+            type="button"
+            class="btn btn-icon btn-ghost"
+            data-close-reader
+            aria-label="怪談リーダーを閉じる"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="reader-scroll" id="reader-scroll"></div>
+
+        <div class="reader-footer">
+          <button type="button" class="btn btn-sm" id="reader-prev-btn">← 前の話</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-close-reader>一覧へ戻る</button>
+          <button type="button" class="btn btn-sm" id="reader-next-btn">次の話 →</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- ==================== Ad-Free UID Modal ==================== -->
+    <div
+      class="modal-overlay"
+      id="adfree-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="adfree-modal-title"
+      hidden
+    >
+      <div class="dialog-panel-sm">
+        <div class="reader-header">
+          <h2 id="adfree-modal-title" style="margin:0;font-family:var(--font-serif);font-size:1.05rem;">
+            広告非表示（HisatorNotebook 利用者 ID）
+          </h2>
+          <button type="button" class="btn btn-icon btn-ghost" data-close-adfree aria-label="閉じる">✕</button>
+        </div>
+        <div class="dialog-body">
+          <p style="margin-top:0;">
+            <a
+              href="https://hisator-notebook.com/"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+              style="color:var(--candle);"
+            >
+              HisatorNotebook
+            </a>
+            にログイン中の利用者 ID（UID）を登録すると、当サイト内の HisatorNotebook 広告バナーを非表示にできます（Free / Pro / Max プラン対応）。
+          </p>
+          <form class="uid-form" id="adfree-form">
+            <label class="sr-only" for="adfree-uid-input">HisatorNotebook UID</label>
+            <input
+              type="text"
+              id="adfree-uid-input"
+              placeholder="利用者 ID (UID) を入力"
+              autocomplete="off"
+              required
+            />
+            <button type="submit" class="btn btn-primary btn-sm">確認・保存</button>
+          </form>
+          <p class="form-status" id="adfree-status" aria-live="polite"></p>
+          <div style="margin-top:12px;display:flex;justify-content:space-between;gap:8px;">
+            <button type="button" class="btn btn-sm btn-ghost" id="adfree-clear-btn" hidden>
+              UID 登録を解除
+            </button>
+            <button type="button" class="btn btn-sm" data-close-adfree style="margin-left:auto;">閉じる</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./js/data-stories.js" defer></script>
+    <script src="./js/data-knowledge.js" defer></script>
+    <script src="./js/counter.js" defer></script>
+    <script src="./js/ads.js" defer></script>
+    <script src="./js/app.js" defer></script>
+  </body>
+</html>
