@@ -84,16 +84,16 @@
         signal: controller ? controller.signal : undefined
       });
       if (!res.ok) {
-        return { ok: false, message: "認証サーバーに接続できませんでした。時間をおいて再度お試しください。" };
+        return { ok: false, message: "認証サーバーに接続できない。時間をおいて再試行を" };
       }
       const data = await res.json().catch(() => null);
       if (!data || typeof data.adFree !== "boolean") {
-        return { ok: false, message: "認証応答を解析できませんでした。" };
+        return { ok: false, message: "認証応答を解析できない" };
       }
       if (!data.adFree) {
         return {
           ok: false,
-          message: "有効な HisatorNotebook ログインアカウントが見つかりませんでした。"
+          message: "有効な HisatorNotebook ログインアカウントが見つからない"
         };
       }
       const plan = AD_FREE_PLANS.has(data.plan) ? data.plan : "free";
@@ -111,10 +111,10 @@
       applyAdVisibility(true);
       return {
         ok: true,
-        message: `認証完了（${plan.toUpperCase()} プラン）。HisatorNotebook 広告を非表示にしました。`
+        message: `認証完了（${plan.toUpperCase()} プラン）。HisatorNotebook 広告を非表示にした`
       };
     } catch (_) {
-      return { ok: false, message: "通信エラーが発生しました。オフライン環境では認証できません。" };
+      return { ok: false, message: "通信エラー。オフラインでは認証できない" };
     } finally {
       if (timer) window.clearTimeout(timer);
     }
@@ -139,7 +139,7 @@
       if (input && current) input.value = current.uid;
       if (statusEl) {
         statusEl.textContent = isRecordActive(current)
-          ? `現在 UID「${current.uid}」で広告非表示が有効です。`
+          ? `現在 UID「${current.uid}」で広告非表示が有効`
           : "";
       }
       if (clearBtn) clearBtn.hidden = !current;
@@ -178,7 +178,7 @@
         safeRemove(ADFREE_STORAGE_KEY);
         applyAdVisibility(false);
         if (input) input.value = "";
-        if (statusEl) statusEl.textContent = "登録を解除し、広告表示を元に戻しました。";
+        if (statusEl) statusEl.textContent = "登録を解除し、広告表示を戻した";
         clearBtn.hidden = true;
       });
     }

@@ -227,7 +227,7 @@
     if (list.length === 0) {
       grid.innerHTML = `
         <div class="empty-state">
-          <p style="margin:0 0 12px;font-family:var(--font-serif);font-size:1.05rem;">条件に一致する怪談が見つかりませんでした。</p>
+          <p style="margin:0 0 12px;font-family:var(--font-serif);font-size:1.05rem;">条件に一致する怪談がない</p>
           <button type="button" class="btn btn-sm" id="reset-filters-inline">絞り込み条件をリセット</button>
         </div>`;
       const resetInline = document.getElementById("reset-filters-inline");
@@ -457,7 +457,7 @@
 
       ${
         relatedHtml
-          ? `<div class="reader-related"><h4>あわせて読みたい関連怪談</h4><div class="related-chips">${relatedHtml}</div></div>`
+          ? `<div class="reader-related"><h4>関連怪談</h4><div class="related-chips">${relatedHtml}</div></div>`
           : ""
       }
     `;
@@ -627,7 +627,7 @@
     if (counterText) {
       counterText.textContent =
         litCount === 0
-          ? "すべての灯火が消えました（0 / 10 本）"
+          ? "全灯火が消灯（0 / 10 本）"
           : `残りの灯火：${litCount} / 10 本`;
     }
 
@@ -666,9 +666,9 @@
 
     if (whisperHead && whisperBody) {
       if (blownCount === 0) {
-        whisperHead.textContent = "百物語・体験の座（蝋燭をクリックして吹き消してください）";
+        whisperHead.textContent = "百物語・体験の座（蝋燭をクリックして吹き消す）";
         whisperBody.textContent =
-          "十本の和蝋燭が揺らめいています。一本吹き消すごとに座敷の明かりが落ち、江戸から現代へ続く怪談の作法と断片が浮かび上がります。";
+          "十本の和蝋燭が揺らめく。一本消すごとに座敷が暗くなり、江戸から現代へ続く怪談の作法と断片が浮かぶ";
       } else {
         const whisper = WHISPERS[Math.min(blownCount - 1, WHISPERS.length - 1)];
         whisperHead.textContent = whisper.title;
@@ -761,7 +761,7 @@
     });
 
     if (!list.length) {
-      grid.innerHTML = `<div class="empty-state"><p style="margin:0;">該当する怪異用語が見つかりませんでした。</p></div>`;
+      grid.innerHTML = `<div class="empty-state"><p style="margin:0;">該当する怪異用語がない</p></div>`;
       return;
     }
 
@@ -783,10 +783,10 @@
   /* ---------- Kaidan Certification Quiz ---------- */
   function getQuizRank(score, total) {
     const ratio = score / total;
-    if (ratio >= 0.9) return { rank: "百物語の宗匠", comment: "古今の怪談・民俗知識を極めた見事な識見です。江戸の怪談会でも一座を率いる腕前です。" };
-    if (ratio >= 0.7) return { rank: "熟達の怪談語り部", comment: "古典怪談から現代都市伝説まで幅広く精通しています。夜の語りの座にふさわしい教養です。" };
-    if (ratio >= 0.4) return { rank: "夜話の蒐集家", comment: "主要な怪談の系譜をしっかり押さえています。アーカイブの各話解説を読むとさらに深まります。" };
-    return { rank: "見習い聞き手", comment: "怪談の世界はこれからが本番です。ぜひアーカイブの厳選24話と歴史年表を覗いてみてください。" };
+    if (ratio >= 0.9) return { rank: "百物語の宗匠", comment: "古今の怪談・民俗知識を極めた識見。江戸の怪談会でも一座を率いる腕前" };
+    if (ratio >= 0.7) return { rank: "熟達の怪談語り部", comment: "古典怪談から現代都市伝説まで幅広く精通。夜の語りの座にふさわしい教養" };
+    if (ratio >= 0.4) return { rank: "夜話の蒐集家", comment: "主要な怪談の系譜を押さえている。アーカイブの各話解説でさらに深まる" };
+    return { rank: "見習い聞き手", comment: "怪談の世界はこれから。アーカイブの厳選24話と歴史年表から" };
   }
 
   function renderQuiz() {
@@ -869,7 +869,7 @@
           const isLast = state.quizIndex === QUIZ.length - 1;
           slot.innerHTML = `
             <div class="quiz-feedback">
-              <strong>${isCorrect ? "正解 — お見事です" : `不正解 — 正解は「${escapeHtml(current.options[current.answer])}」`}</strong>
+              <strong>${isCorrect ? "正解 — お見事" : `不正解 — 正解は「${escapeHtml(current.options[current.answer])}」`}</strong>
               <span>${escapeHtml(current.explanation)}</span>
             </div>
             <button type="button" class="btn btn-primary" id="quiz-next-btn">
