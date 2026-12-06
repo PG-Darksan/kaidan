@@ -447,6 +447,11 @@ a {
   margin-bottom: 14px;
 }
 
+h1.hero-kicker {
+  margin-top: 1em;
+  font-weight: 400;
+}
+
 .hero-kicker::before {
   content: "";
   width: 26px;
