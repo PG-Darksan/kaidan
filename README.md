@@ -2,7 +2,7 @@
 
 日本の古典怪談・現代都市伝説・実話系怪談・世界の比較怪異、怪談の歴史年表、怪異モチーフ辞典、百物語体験、怪談検定をひとつにまとめた静的 Web サイトです。
 
-- **公開URL（GitHub Pages）**: https://pg-darksan.github.io/kaidan/
+- **公開URL（GitHub Pages）**: https://kaidan.hisator-notebook.com/
 - **スポンサー / 関連アプリ**: [HisatorNotebook（hisator-notebook.com）](https://hisator-notebook.com/)
 
 ## 主な機能
